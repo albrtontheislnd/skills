@@ -59,6 +59,12 @@ Most skill directories contain:
 | [`gold-market-summary`](finance/gold-market-summary/) | 1.0.0 | Produces a live, data-driven summary of global gold price movements over the previous 14 calendar days. |
 | [`vcbf-analysis`](finance/vcbf-analysis/) | — | Directory reserved for a VCBF analysis skill; its current `SKILL.md` is an empty stub. |
 
+### Health
+
+| Skill | Version | Description |
+|---|---:|---|
+| [`nutrition-facts-recipe`](health/nutrition-facts-recipe/) | 1.0.0 | Estimates FDA-style Nutrition Facts for recipes using mcp-opennutrition first, with authoritative web-source fallback when needed. |
+
 ### Reading
 
 | Skill | Version | Description |
