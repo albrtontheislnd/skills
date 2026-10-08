@@ -64,6 +64,7 @@ Most skill directories contain:
 
 | Skill | Version | Description |
 |---|---:|---|
+| [`body-tracker`](health/body-tracker/) | 1.0.0 | Reads the latest dated body measurements from a Google Sheet and uses them to personalize relevant fitness, nutrition, and training responses. |
 | [`nutrition-facts-recipe`](health/nutrition-facts-recipe/) | 1.0.0 | Estimates FDA-style Nutrition Facts for recipes using mcp-opennutrition first, with authoritative web-source fallback when needed. |
 
 ### Reading
