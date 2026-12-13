@@ -15,6 +15,8 @@ The collection covers development workflows, finance and economics, Chinese-lang
 ├── dev/
 │   ├── dev-memory-bank/
 │   └── dev-update-docs/
+├── research/
+│   └── socratic-research-dialogue/
 ├── finance/
 │   ├── apac-econ-tracker/
 │   ├── gold-market-summary/
@@ -72,6 +74,12 @@ Most skill directories contain:
 | Skill | Version | Description |
 |---|---:|---|
 | [`economics-book-finder`](reading/economics-book-finder/) | 1.2.0 | Finds and ranks prominent economics books for a target year using curated sources, cross-source scoring, and generated Markdown reports. |
+
+### Research
+
+| Skill | Version | Description |
+|---|---:|---|
+| [`socratic-research-dialogue`](research/socratic-research-dialogue/) | 1.0.0 | Facilitates exploratory research dialogue by challenging assumptions, examining evidence and causal claims, and refining research questions one focused question at a time. |
 
 ### Vietnam
 
