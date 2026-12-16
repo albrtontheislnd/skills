@@ -43,6 +43,8 @@ Most skill directories contain:
 | Skill | Version | Description |
 |---|---:|---|
 | [`hanzi-analyzer`](chinese-learning/hanzi-analyzer/) | 1.2.0 | Analyzes Chinese characters, including radicals, Sino-Vietnamese pronunciation, mnemonics, and stroke order; can generate an interactive `hanzi-writer` visualization. |
+| [`zh-grammar-check`](chinese-learning/zh-grammar-check/) | 1.0.0 | Checks Mandarin sentences for grammar and naturalness, with concise corrections and explanations in English. |
+| [`zh-writing-coach`](chinese-learning/zh-writing-coach/) | 1.0.0 | Revises and polishes Mandarin writing with minimal corrections, natural alternatives, and concise English explanations. |
 | [`zh-vn-translate`](chinese-learning/zh-vn-translate/) | 1.0.0 | Translates Chinese into Vietnamese and explains meaning, grammar, sentence structure, and important vocabulary. |
 | [`zh-vn-vocab`](chinese-learning/zh-vn-vocab/) | 1.0.0 | Helps Vietnamese learners understand Mandarin vocabulary, grammar, idioms, usage, and natural examples. |
 | [`zh-vn-grammar`](chinese-learning/zh-vn-grammar/) | 1.0.0 | Explains Chinese grammar in Vietnamese with structured usage notes, examples, common mistakes, and learning tips. |

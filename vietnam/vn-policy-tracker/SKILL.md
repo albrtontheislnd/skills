@@ -59,7 +59,7 @@ Thực hiện các bước sau **trước khi tạo bất kỳ file nào**:
 
 1. **Khởi tạo output** theo mục "Quy tắc bắt buộc về workspace và output" ở trên trước khi tạo dữ liệu trung gian.
 2. **Xác định khung thời gian**: lấy ngày hiện tại thực tế (qua tool sẵn có, ví dụ kết quả `web_search` luôn có ngày, hoặc lệnh `date` nếu có `terminal`). Khung thu thập = [hôm nay - 14 ngày, hôm nay]. Nêu rõ khung thời gian này ở đầu báo cáo.
-3. **Thu thập song song theo nhóm nguồn** (xem `references/domains.md`): với mỗi nguồn/nhóm nguồn, dùng `web_search` (query theo mẫu ở dưới) rồi `web_extract`/`web_fetch` các trang kết quả có vẻ phù hợp. Nếu agent framework hỗ trợ chạy nhiều tác vụ con song song (sub-agents/parallel tool calls), hãy tách theo nhóm nguồn ở Bước 3 và chạy đồng thời — mỗi nhóm nguồn là một tác vụ độc lập, không phụ thuộc kết quả của nhóm khác.
+3. **Thu thập song song theo nhóm nguồn** (xem `references/domains.md`): với từng domain trong `references/domains.txt`, chạy ít nhất một truy vấn `web_search` giới hạn theo ngày và ghi lại truy vấn cùng kết quả truy cập trong sổ coverage; sau đó `web_extract`/`web_fetch` các trang ứng viên phù hợp. Nếu agent framework hỗ trợ chạy nhiều tác vụ con song song, có thể chia nhóm độc lập. Không đánh dấu domain là đã truy vấn chỉ vì nó xuất hiện trong `sources` của một bản ghi khác.
 4. **Chuẩn hoá dữ liệu thu thập** thành các bản ghi có cấu trúc (xem schema bên dưới), lưu JSON/TXT và mọi dữ liệu trung gian trong `<workspace_root>/vn-policy-briefings/`.
 5. **Khử trùng lặp** giữa các nguồn (cùng một văn bản thường được đưa tin bởi nhiều báo). Có thể dùng `scripts/dedupe_rank.py` để hỗ trợ so khớp gần đúng theo số hiệu văn bản / tiêu đề; mọi file redirect stdout/stderr phải ở trong thư mục output.
 6. **Xếp hạng & phân loại** theo mức độ ảnh hưởng, giải thích lý do.
@@ -136,7 +136,9 @@ Script nhận vào một file JSON là danh sách bản ghi theo schema trên (a
 
 Mỗi bản ghi trong schema đã có trường `sources` — đây **không phải trường tuỳ chọn**: mọi văn bản đưa vào báo cáo bắt buộc phải có ít nhất 1 URL nguồn thật (đã fetch/search được), không được tự suy diễn hay bỏ trống.
 
-Trước khi viết báo cáo cuối, agent phải tự lập một **bảng theo dõi phạm vi nguồn** gồm toàn bộ tất cả domains trong `references/domains.txt`, mỗi domain một trong 3 trạng thái:
+Trước khi viết báo cáo cuối, agent phải tự lập một **sổ coverage dựa trên các truy vấn thực sự đã chạy**, rồi tổng hợp thành bảng gồm toàn bộ domains trong `references/domains.txt`, mỗi domain một trong 3 trạng thái. Ghi riêng query đã chạy, kết quả/trạng thái truy cập, URL được kiểm tra, số văn bản phù hợp và (nếu có) số văn bản đưa vào báo cáo. Phân biệt rõ số lượng kết quả tìm kiếm, ứng viên, và văn bản duy nhất sau dedupe; không suy ra mức độ truy vấn từ số bản ghi. `dedupe_rank.py --expected-domains` chỉ cảnh báo domain không xuất hiện trong `sources` của dữ liệu đầu vào, không chứng minh domain đó đã được truy vấn hay không truy cập được.
+
+Mỗi văn bản ứng viên phải được đối chiếu ngày ban hành/công bố và trạng thái bằng URL nguồn thật, ưu tiên văn bản gốc hoặc nguồn chính thức. Snippet hay ngày đăng bài báo không tự chứng minh ngày ban hành; nếu không xác minh được thì ghi rõ chưa xác định và loại khỏi phạm vi nếu không thể chứng minh văn bản nằm trong khung ngày.
 - **Có kết quả** — tìm được ít nhất 1 văn bản trong khung 14 ngày, kèm số lượng.
 - **Không có kết quả phù hợp** — đã truy vấn domain này (nêu rõ query/URL đã thử) nhưng không có văn bản nào trong khung 14 ngày hoặc không đạt tiêu chí ảnh hưởng kinh tế-xã hội.
 - **Không truy cập được** — domain chặn truy cập/lỗi kỹ thuật khi search/fetch (nêu rõ lỗi gặp phải).
@@ -207,7 +209,8 @@ Trước khi gửi báo cáo, kiểm tra:
 - [ ] Không có 2 mục trùng nhau (cùng văn bản xuất hiện 2 lần)
 - [ ] Tất cả ngày ban hành nằm trong khung 14 ngày đã nêu (hoặc là dự thảo có ngày công bố trong khung)
 - [ ] Mỗi mục có mức xếp hạng + lý do
-- [ ] **Tất Cả domain trong `references/domains.txt` đều đã được truy vấn ít nhất 1 lần** — không có domain nào bị bỏ sót hoàn toàn
+- [ ] **Tất Cả domain trong `references/domains.txt` đều có query thực tế được ghi trong sổ coverage** — đối chiếu sổ này với bảng báo cáo; không dùng thống kê `dedupe_rank.py` thay thế bằng chứng truy vấn
+- [ ] Ngày ban hành/công bố và trạng thái của từng văn bản đã được kiểm tra tại nguồn; ngày đăng bài không bị nhầm với ngày văn bản
 - [ ] Báo cáo có đầy đủ bảng theo dõi phạm vi nguồn (theo dòng, mỗi domain 1 trạng thái: Có kết quả / Không có kết quả phù hợp / Không truy cập được)
 - [ ] Workspace root đã được xác định bằng `os.getcwd()` và đã từ chối nếu là placeholder chứa đồng thời `<` và `>`
 - [ ] **Tất cả file được tạo trong lần chạy** (báo cáo, JSON/TXT/CSV, log và file trung gian) đều nằm trong `<workspace_root>/vn-policy-briefings/`, không nằm trong thư mục nguồn skill hay nơi khác
